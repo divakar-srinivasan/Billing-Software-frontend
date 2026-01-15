@@ -24,6 +24,7 @@ A modern, feature-rich Point of Sale (POS) system designed for retail shops. Bui
 **Sakthi Stores** is a comprehensive billing and inventory management system tailored for small to medium-sized retail businesses. It streamlines the checkout process, manages product catalogs, and generates professional invoices efficiently.
 
 ### Core Objectives
+
 - Provide fast and intuitive billing experience
 - Support flexible pricing models (unit-based and weight-based products)
 - Enable real-time inventory tracking
@@ -35,6 +36,7 @@ A modern, feature-rich Point of Sale (POS) system designed for retail shops. Bui
 ## ✨ Features
 
 ### 1. **Fast & Intuitive Billing**
+
 - Real-time product search with smart prioritization
 - Keyboard navigation support (arrow keys, enter, ESC)
 - Dual-pane interface (products + cart)
@@ -42,18 +44,21 @@ A modern, feature-rich Point of Sale (POS) system designed for retail shops. Bui
 - Dynamic cart management with instant calculations
 
 ### 2. **Flexible Product Sales Models**
+
 - **Unit-based sales**: Individual items (bottles, cans, pieces)
 - **Weight-based sales**: Measured quantities (grams, kilograms)
 - Support for actual and discounted pricing
 - Dynamic line-total calculation
 
 ### 3. **Product Management**
+
 - Full CRUD operations for products
 - Manage product names, pricing, and sale types
 - Track base units for products
 - Discount management
 
 ### 4. **Professional Invoice Generation**
+
 - Unique bill numbers (UUID)
 - Timestamp-based billing
 - Detailed item breakdown
@@ -61,6 +66,7 @@ A modern, feature-rich Point of Sale (POS) system designed for retail shops. Bui
 - Print preview before generating
 
 ### 5. **Smart Search & Navigation**
+
 - Priority-based product filtering
 - Support for partial matching
 - Exact name matching
@@ -68,6 +74,7 @@ A modern, feature-rich Point of Sale (POS) system designed for retail shops. Bui
 - Keyboard-driven product selection
 
 ### 6. **Premium UI/UX**
+
 - **Emerald Flow UI** theme with glassmorphic design
 - Soft gradient backgrounds
 - Smooth motion transitions
@@ -80,17 +87,19 @@ A modern, feature-rich Point of Sale (POS) system designed for retail shops. Bui
 ## 🛠 Tech Stack
 
 ### Frontend
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| Framework | React | 19.2.0 |
-| Build Tool | Vite | 7.2.4 |
-| Routing | React Router DOM | 7.11.0 |
-| HTTP Client | Axios | 1.13.2 |
-| Styling | Tailwind CSS | 4.1.18 |
-| Icons | Lucide React | 0.562.0 |
-| Linting | ESLint | 9.39.1 |
+
+| Layer       | Technology       | Version |
+| ----------- | ---------------- | ------- |
+| Framework   | React            | 19.2.0  |
+| Build Tool  | Vite             | 7.2.4   |
+| Routing     | React Router DOM | 7.11.0  |
+| HTTP Client | Axios            | 1.13.2  |
+| Styling     | Tailwind CSS     | 4.1.18  |
+| Icons       | Lucide React     | 0.562.0 |
+| Linting     | ESLint           | 9.39.1  |
 
 ### Dependencies
+
 ```json
 {
   "react": "^19.2.0",
@@ -142,6 +151,7 @@ public/
 ## 📊 Data Model
 
 ### Product Schema
+
 ```javascript
 {
   id: Number,                    // Unique product identifier
@@ -154,6 +164,7 @@ public/
 ```
 
 ### Cart Item Schema
+
 ```javascript
 {
   productId: Number,             // Reference to product
@@ -168,6 +179,7 @@ public/
 ```
 
 ### Bill Schema
+
 ```javascript
 {
   billNo: String,                // UUID (unique identifier)
@@ -182,33 +194,40 @@ public/
 ## 🚀 Installation & Setup
 
 ### Prerequisites
-- Node.js 16+ 
+
+- Node.js 16+
 - npm or yarn package manager
 
 ### Steps
 
 1. **Clone the repository**
+
    ```bash
    cd billing-software/frontend
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Start development server**
+
    ```bash
    npm run dev
    ```
+
    The app will run on `http://localhost:5173` (Vite default)
 
 4. **Build for production**
+
    ```bash
    npm run build
    ```
 
 5. **Preview production build**
+
    ```bash
    npm run preview
    ```
@@ -223,12 +242,15 @@ public/
 ## 📖 Usage
 
 ### 1. Home Page (`/`)
+
 - Overview of application features
 - Navigation to billing and product management
 - Feature cards highlighting key capabilities
 
 ### 2. Billing Page (`/billing`)
+
 **Left Panel - Product Search**
+
 - Search bar with real-time filtering
 - Smart prioritization algorithm
 - Keyboard navigation (↑ ↓ Enter)
@@ -236,6 +258,7 @@ public/
 - Prevents duplicate selections
 
 **Right Panel - Current Bill**
+
 - Real-time cart display
 - Quantity adjustments (unit/weight modes)
 - Line-by-line pricing breakdown
@@ -244,12 +267,14 @@ public/
 - Generate Bill button
 
 ### 3. Bill Preview & Print (`/bill`)
+
 - Professional invoice layout
 - Receipt-style formatting
 - Auto-print dialog
 - Return to billing after printing
 
 ### 4. Product Management (`/product-management`)
+
 - Add new products
 - Edit existing products
 - Delete products
@@ -260,18 +285,22 @@ public/
 ## 🔌 API Integration
 
 ### Backend Endpoint
+
 ```
 BASE_URL: http://localhost:5000/api
 ```
 
 ### Products API
+
 **Fetch all products**
+
 ```
 GET /api/products
 Response: Array<Product>
 ```
 
 ### Implementation Details
+
 - Uses Axios for HTTP requests
 - Error handling with console logging
 - Async/await pattern for data fetching
@@ -282,15 +311,18 @@ Response: Array<Product>
 ## 🎨 UI/UX Design
 
 ### Theme: **Emerald Flow UI**
+
 A premium, calm, and professional design system featuring:
 
 #### Color Palette
+
 - **Primary Accent**: Emerald (400–600)
 - **Neutral Base**: Slate & Zinc tones
 - **Text**: Slate-800 (dark text on light backgrounds)
 - **Backgrounds**: White with 95% opacity + backdrop blur
 
 #### Design Features
+
 - **Glassmorphism**: Semi-transparent containers with backdrop blur
 - **Soft Shadows**: Emerald-tinted, low-opacity shadows
 - **Gradients**: Subtle linear gradients (not flashy)
@@ -298,12 +330,14 @@ A premium, calm, and professional design system featuring:
 - **Watermark**: Centered, 5% opacity brand icon
 
 #### Motion & Interaction
+
 - **Hover Effects**: Subtle scale (1.05) and color transitions
 - **Active States**: Scale down (0.95) for tactile feedback
 - **Transitions**: 200–300ms smooth easing
 - **Focus States**: Ring outlines with 40–50% opacity
 
 ### Responsive Design
+
 - Mobile-first approach
 - Grid layout: `grid-cols-1` (mobile) → `md:grid-cols-2` (desktop)
 - Sticky positioning for headers and cart
@@ -314,6 +348,7 @@ A premium, calm, and professional design system featuring:
 ## 🎯 Key Functionalities
 
 ### 1. Smart Product Search
+
 ```javascript
 Algorithm:
 - Exact name match → Priority 1
@@ -325,6 +360,7 @@ Algorithm:
 ```
 
 ### 2. Dynamic Pricing Calculation
+
 ```javascript
 getEffectivePrice() → Returns discounted price if available, else actual price
 lineTotal = quantity × effectivePrice
@@ -332,12 +368,14 @@ Precision: Rounded to 2 decimal places (₹)
 ```
 
 ### 3. Keyboard Navigation
+
 - **↑ Arrow Up**: Move selection up
 - **↓ Arrow Down**: Move selection down
 - **Enter**: Add selected product to cart
 - **ESC**: Return to home page
 
 ### 4. Cart State Management
+
 - Uses React hooks (useState, useEffect)
 - Quantity adjustments (increment/decrement)
 - Automatic line-total recalculation
@@ -345,6 +383,7 @@ Precision: Rounded to 2 decimal places (₹)
 - Weight vs. unit handling with different controls
 
 ### 5. Invoice Generation
+
 - Unique bill IDs using `crypto.randomUUID()`
 - Locale-based timestamps
 - Complete item breakdown
@@ -375,12 +414,14 @@ Precision: Rounded to 2 decimal places (₹)
 ## 🐛 Known Limitations & Future Enhancements
 
 ### Current Limitations
+
 - Single-user system (no authentication)
 - In-memory state (no persistence)
 - No offline support
 - Basic error handling
 
 ### Planned Features
+
 - User authentication & multi-user support
 - Database persistence
 - Offline mode with sync

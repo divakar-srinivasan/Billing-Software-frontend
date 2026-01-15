@@ -14,7 +14,7 @@ const getEffectivePrice = (discountedPrice, actualPrice) => discountedPrice ?? a
 
 const createBill = (items, total) => ({
   billNo: crypto.randomUUID(),
-  date: new Date().toLocaleString(),
+  billDate: new Date().toISOString(),
   items,
   total,
 });
@@ -167,11 +167,12 @@ const Billing = () => {
     setCart((prev) =>
       prev.map((item) => {
         const effectivePrice = getEffectivePrice(item.discountedPrice, item.actualPrice);
+        const pricePerGram = effectivePrice / 1000;
         return item.productId === id
           ? {
             ...item,
             quantity: Math.max(0, grams),
-            lineTotal: round2(Math.max(0, grams) * effectivePrice),
+            lineTotal: round2(Math.max(0, grams) * pricePerGram),
           }
           : item;
       })
@@ -256,31 +257,39 @@ const Billing = () => {
 
 
   /* ---------- GENERATE BILL ---------- */
-  const generateBill = () => {
+  const generateBill = async () => {
     if (!cart.length) return alert("Cart is empty");
 
     const bill = createBill(cart, total);
 
-    // Navigate to dedicated print page with bill data
-    navigate('/bill', { state: { bill } });
+    try {
+      // Persist bill to backend
+      await axios.post("http://localhost:5000/api/bills", bill);
 
-    // Clear cart and search after navigation
-    setCart([]);
-    setSearch("");
-    setSelectedIndex(0);
+      // Only navigate after successful persistence
+      navigate('/bill', { state: { bill } });
+
+      // Clear cart and search after navigation
+      setCart([]);
+      setSearch("");
+      setSelectedIndex(0);
+    } catch (err) {
+      console.error("Failed to save bill:", err);
+      alert("Failed to generate bill. Please try again.");
+    }
   };
 
 
   /* ---------- UI ---------- */
   return (
 
-    <div className="screen-only min-h-screen p-6 grid md:grid-cols-2 gap-6 bg-gradient-to-br from-slate-50 via-slate-50 to-emerald-50/20">
+    <div className="screen-only min-h-screen p-6 grid md:grid-cols-2 gap-6 bg-linear-to-br from-slate-50 via-slate-50 to-emerald-50/20">
 
       {/* PRODUCTS */}
       <div className="flex flex-col h-[calc(100vh-3rem)] bg-white/95 backdrop-blur-sm rounded-2xl border border-emerald-200/40 shadow-xl shadow-emerald-500/5">
 
         {/* FIXED SEARCH BAR */}
-        <div className="p-4 border-b border-emerald-100/50 bg-gradient-to-r from-white/80 to-emerald-50/40 backdrop-blur-sm sticky top-0 z-10 flex items-center gap-3">
+        <div className="p-4 border-b border-emerald-100/50 bg-linear-to-r from-white/80 to-emerald-50/40 backdrop-blur-sm sticky top-0 z-10 flex items-center gap-3">
           <button
             onClick={() => navigate("/")}
             className="rounded-lg flex items-center justify-center p-2.5
